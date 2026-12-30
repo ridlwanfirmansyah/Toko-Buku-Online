@@ -3,12 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LokaBuku - toko buku online">
-  <title>LokaBuku | Toko Buku Online</title>
-  <link rel="stylesheet" href="./css/styles.css">
+  <meta name="description" content="LokaBuku — Toko buku online dengan 8 kategori pilihan, pencarian buku, keranjang belanja, wishlist, dan checkout.">
+  <title>LokaBuku — Toko Buku Online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div id="app"><p>Memuat LokaBuku...</p></div>
-  <script type="module" src="./js/app.js"></script>
+  <a href="#app" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Header sesuai desain LokaBuku: logo, search bar, menu, ikon wishlist & keranjang -->
+  <header id="site-header" class="site-header">
+    <nav id="navbar" class="navbar container" aria-label="Menu utama">
+      <a href="#/" class="navbar__brand" data-route="/" aria-label="Beranda LokaBuku">
+        <span class="navbar__logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="navbar__brand-text">LokaBuku</span>
+      </a>
+
+      <form id="header-search-form" class="navbar__search" role="search">
+        <label for="header-search-input" class="sr-only">Cari buku</label>
+        <input
+          type="search"
+          id="header-search-input"
+          class="navbar__search-input"
+          name="q"
+          placeholder="Cari judul, penulis, atau kategori..."
+          autocomplete="off"
+        >
+      </form>
+
+      <div class="navbar__actions">
+        <a href="#/katalog" class="navbar__link" data-route="/katalog">Katalog</a>
+
+        <a href="#/wishlist" class="navbar__icon-link" data-route="/wishlist" aria-label="Wishlist">
+          <span class="navbar__icon" aria-hidden="true">&#9825;</span>
+          <span id="wishlist-count" class="badge" aria-live="polite">0</span>
+        </a>
+
+        <a href="#/keranjang" class="navbar__icon-link" data-route="/keranjang" aria-label="Keranjang">
+          <span class="navbar__icon" aria-hidden="true">&#128722;</span>
+          <span id="cart-count" class="badge" aria-live="polite">0</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten utama SPA (di-render oleh js/router.js & js/pages/*.js) -->
+  <main id="app" class="app-main" tabindex="-1" aria-live="polite"></main>
+
+  <!-- Navigasi bawah khusus tampilan mobile (<= 576px) sesuai wireframe -->
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Menu seluler">
+    <a href="#/" class="bottom-nav__link" data-route="/">
+      <span class="bottom-nav__icon" aria-hidden="true">&#8962;</span>
+      <span class="bottom-nav__text">Beranda</span>
+    </a>
+    <a href="#/katalog" class="bottom-nav__link" data-route="/katalog">
+      <span class="bottom-nav__icon" aria-hidden="true">&#9638;</span>
+      <span class="bottom-nav__text">Katalog</span>
+    </a>
+    <a href="#/wishlist" class="bottom-nav__link" data-route="/wishlist">
+      <span class="bottom-nav__icon" aria-hidden="true">&#9825;</span>
+      <span class="bottom-nav__text">Wishlist</span>
+      <span id="wishlist-count-mobile" class="badge badge--mobile" aria-live="polite">0</span>
+    </a>
+    <a href="#/keranjang" class="bottom-nav__link" data-route="/keranjang">
+      <span class="bottom-nav__icon" aria-hidden="true">&#128722;</span>
+      <span class="bottom-nav__text">Keranjang</span>
+      <span id="cart-count-mobile" class="badge badge--mobile" aria-live="polite">0</span>
+    </a>
+  </nav>
+
+  <!-- Footer ringkas sesuai desain: identitas LokaBuku & 8 kategori buku -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; 2026 LokaBuku</p>
+
+      <ul class="site-footer__categories" aria-label="Kategori buku">
+        <li><a href="#/katalog?kategori=Novel%20%26%20Fiksi">Novel &amp; Fiksi</a></li>
+        <li><a href="#/katalog?kategori=Pembelajaran">Pembelajaran</a></li>
+        <li><a href="#/katalog?kategori=Ekonomi%20%26%20Bisnis">Ekonomi &amp; Bisnis</a></li>
+        <li><a href="#/katalog?kategori=Teknologi">Teknologi</a></li>
+        <li><a href="#/katalog?kategori=Pengembangan%20Diri">Pengembangan Diri</a></li>
+        <li><a href="#/katalog?kategori=Sejarah%20%26%20Budaya">Sejarah &amp; Budaya</a></li>
+        <li><a href="#/katalog?kategori=Sains">Sains</a></li>
+        <li><a href="#/katalog?kategori=Sastra%20%26%20Seni">Sastra &amp; Seni</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript-banner">
+      Aktifkan JavaScript di browser Anda untuk menjalankan aplikasi LokaBuku.
+    </p>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
